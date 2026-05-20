@@ -1,0 +1,419 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; background: #fff0f5; color: #3a1a2a; }
+  :root {
+    --pink: #e91e8c;
+    --light-pink: #ffd6ea;
+    --soft-pink: #fff0f5;
+    --deep: #8b1a5a;
+    --gold: #c9924e;
+    --text: #3a1a2a;
+    --muted: #9b6b7e;
+  }
+
+  /* NAV */
+  nav {
+    background: #fff;
+    padding: 16px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--light-pink);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--deep);
+    letter-spacing: 1px;
+  }
+  .logo span { color: var(--pink); }
+  .nav-links { display: flex; gap: 24px; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--pink); }
+  .nav-btn {
+    background: var(--pink);
+    color: #fff;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .nav-btn:hover { background: var(--deep); }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #ffd6ea 0%, #ffe8f4 50%, #fff0f5 100%);
+    padding: 80px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '✿';
+    font-size: 300px;
+    color: rgba(233,30,140,0.06);
+    position: absolute;
+    top: -60px; left: -60px;
+    line-height: 1;
+  }
+  .hero::after {
+    content: '✿';
+    font-size: 200px;
+    color: rgba(233,30,140,0.05);
+    position: absolute;
+    bottom: -40px; right: -20px;
+    line-height: 1;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--light-pink);
+    color: var(--deep);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 60px);
+    color: var(--deep);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .hero h1 em { color: var(--pink); font-style: italic; }
+  .hero p {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 480px;
+    margin: 0 auto 36px;
+    line-height: 1.7;
+  }
+  .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--pink);
+    color: #fff;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 30px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-primary:hover { background: var(--deep); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--pink);
+    border: 1.5px solid var(--pink);
+    padding: 14px 32px;
+    border-radius: 30px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { background: var(--pink); color: #fff; }
+
+  /* STATS */
+  .stats {
+    background: var(--deep);
+    padding: 32px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+  .stat {
+    text-align: center;
+    padding: 16px;
+    border-right: 1px solid rgba(255,255,255,0.15);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--light-pink);
+    display: block;
+  }
+  .stat-label { color: rgba(255,255,255,0.7); font-size: 13px; margin-top: 4px; }
+
+  /* COLLECTIONS */
+  .section { padding: 64px 32px; }
+  .section-title {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .section-title h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: var(--deep);
+    margin-bottom: 8px;
+  }
+  .section-title p { color: var(--muted); font-size: 15px; }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .product-card {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--light-pink);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+  .product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(233,30,140,0.12); }
+  .product-img {
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+  }
+  .product-img.p1 { background: linear-gradient(135deg, #ffd6ea, #ffc4e0); }
+  .product-img.p2 { background: linear-gradient(135deg, #ffe8c8, #ffd4a0); }
+  .product-img.p3 { background: linear-gradient(135deg, #d6eaff, #b8d9ff); }
+  .product-img.p4 { background: linear-gradient(135deg, #d6ffd6, #b8f0b8); }
+  .product-info { padding: 16px; }
+  .product-name { font-weight: 500; font-size: 15px; color: var(--text); margin-bottom: 6px; }
+  .product-desc { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 12px; }
+  .product-badge {
+    display: inline-block;
+    background: var(--soft-pink);
+    color: var(--pink);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 12px;
+  }
+
+  /* ORDER SECTION */
+  .order-section {
+    background: linear-gradient(135deg, var(--deep) 0%, #6a1040 100%);
+    padding: 64px 32px;
+    text-align: center;
+    color: #fff;
+  }
+  .order-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    margin-bottom: 12px;
+    color: #fff;
+  }
+  .order-section p { color: rgba(255,255,255,0.75); font-size: 16px; margin-bottom: 40px; }
+
+  .order-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 700px;
+    margin: 0 auto 40px;
+  }
+  .order-card {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 28px 24px;
+    backdrop-filter: blur(10px);
+    transition: background 0.2s;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .order-card:hover { background: rgba(255,255,255,0.18); }
+  .order-icon { font-size: 36px; margin-bottom: 12px; }
+  .order-card-title { color: #fff; font-weight: 500; font-size: 16px; margin-bottom: 6px; }
+  .order-card-sub { color: rgba(255,255,255,0.65); font-size: 13px; line-height: 1.5; }
+
+  /* CONTACT */
+  .contact-section {
+    background: #fff;
+    padding: 64px 32px;
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .contact-item {
+    text-align: center;
+    padding: 28px 20px;
+    border-radius: 20px;
+    background: var(--soft-pink);
+    border: 1px solid var(--light-pink);
+  }
+  .contact-icon { font-size: 32px; margin-bottom: 12px; }
+  .contact-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .contact-value { font-size: 14px; font-weight: 500; color: var(--deep); word-break: break-all; }
+
+  /* FOOTER */
+  footer {
+    background: #1a0a10;
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 24px;
+    font-size: 13px;
+  }
+  footer span { color: var(--pink); }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">Muskan <span>Boutique</span></div>
+  <ul class="nav-links">
+    <li><a href="#collection">Collection</a></li>
+    <li><a href="#order">Order</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-btn" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Order Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">✦ New Arrivals 2025 ✦</div>
+  <h1>Fashion jo aapko<br><em>Beautiful</em> banaye</h1>
+  <p>Readymade dresses jo aapki personality ko express karein — har occasion ke liye perfect look</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="document.getElementById('collection').scrollIntoView({behavior:'smooth'})">Collection Dekhein</button>
+    <button class="btn-outline" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Order Karein</button>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <span class="stat-num">500+</span>
+    <span class="stat-label">Happy Customers</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">200+</span>
+    <span class="stat-label">Dress Designs</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">100%</span>
+    <span class="stat-label">Quality Guaranteed</span>
+  </div>
+</div>
+
+<!-- COLLECTION -->
+<section class="section" id="collection" style="background: var(--soft-pink);">
+  <div class="section-title">
+    <h2>Hamari Collection</h2>
+    <p>Readymade dresses — har size, har style</p>
+  </div>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-img p1">👗</div>
+      <div class="product-info">
+        <div class="product-name">Party Wear Dresses</div>
+        <div class="product-desc">Glamorous looks for every celebration</div>
+        <span class="product-badge">New Arrivals</span>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img p2">🥻</div>
+      <div class="product-info">
+        <div class="product-name">Casual Kurtis</div>
+        <div class="product-desc">Comfortable aur stylish everyday wear</div>
+        <span class="product-badge">Trending</span>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img p3">✨</div>
+      <div class="product-info">
+        <div class="product-name">Fusion Wear</div>
+        <div class="product-desc">Modern Indian fashion at its best</div>
+        <span class="product-badge">Popular</span>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img p4">💐</div>
+      <div class="product-info">
+        <div class="product-name">Festive Special</div>
+        <div class="product-desc">Eid, Diwali, Puja ke liye perfect</div>
+        <span class="product-badge">Special</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section class="order-section" id="order">
+  <h2>Order Kaise Karein?</h2>
+  <p>WhatsApp ya Instagram — aapki choice!</p>
+  <div class="order-cards">
+    <a class="order-card" href="https://wa.me/919064045332" target="_blank">
+      <div class="order-icon">💬</div>
+      <div class="order-card-title">WhatsApp Order</div>
+      <div class="order-card-sub">+91 90640 45332<br>Message karein, hum reply karenge</div>
+    </a>
+    <a class="order-card" href="https://www.instagram.com/muskan_roy_0.3" target="_blank">
+      <div class="order-icon">📸</div>
+      <div class="order-card-title">Instagram Order</div>
+      <div class="order-card-sub">@muskan_roy_0.3<br>DM karein ya comment karein</div>
+    </a>
+  </div>
+  <button class="btn-primary" onclick="window.open('https://wa.me/919064045332?text=Namaste! Mujhe dress order karni hai.', '_blank')" style="font-size: 16px; padding: 16px 40px;">WhatsApp Par Order Karein →</button>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-title">
+    <h2>Humse Sampark Karein</h2>
+    <p>Koi bhi sawaal ho, hum hain na!</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-item">
+      <div class="contact-icon">📧</div>
+      <div class="contact-label">Email</div>
+      <div class="contact-value">muskanroy98833532@gmail.com</div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">📱</div>
+      <div class="contact-label">Mobile / WhatsApp</div>
+      <div class="contact-value">+91 9064045332</div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">📸</div>
+      <div class="contact-label">Instagram</div>
+      <div class="contact-value">@muskan_roy_0.3</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>Muskan Boutique</span> — Sabse Pyaari Dresses, Sabse Achi Quality 🌸</p>
+</footer>
+
+</body>
+</html>
